@@ -38,6 +38,7 @@ export default function Header() {
       <StyledLink href="/dynamic/123">Dynamic</StyledLink>
       <StyledLink href="/category/electronics">Category</StyledLink>
       <StyledLink href="/product/p-99">Product</StyledLink>
+      <StyledLink href="/bug-report" style={{ color: '#ff4d4d' }}>Bug Report</StyledLink>
     </Nav>
   );
 }

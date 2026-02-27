@@ -2,37 +2,45 @@ import { css, Interpolation } from 'styled-components';
 
 export type TypographyType = 'H1' | 'H2' | 'H3' | 'H4' | 'H5' | 'H6';
 
+const H1Mobile = css`
+  font-size: 2rem;
+`;
+
+const H1Tablet = css`
+  font-size: 4rem;
+`;
+
+const H1Desktop = css`
+  font-size: 6rem; /* 96px */
+`;
+
 export const typography = {
   headings: {
     H1: css`
-      font-size: 2.5rem;
-      font-weight: 700;
-      line-height: 1.2;
+      ${H1Mobile}
+
+      @media (min-width: 768px) {
+        ${H1Tablet}
+      }
+
+      @media (min-width: 1200px) {
+        ${H1Desktop}
+      }
     `,
     H2: css`
       font-size: 2rem;
-      font-weight: 700;
-      line-height: 1.3;
     `,
     H3: css`
       font-size: 1.75rem;
-      font-weight: 600;
-      line-height: 1.4;
     `,
     H4: css`
       font-size: 1.5rem;
-      font-weight: 600;
-      line-height: 1.5;
     `,
     H5: css`
       font-size: 1.25rem;
-      font-weight: 500;
-      line-height: 1.6;
     `,
     H6: css`
       font-size: 1rem;
-      font-weight: 500;
-      line-height: 1.7;
     `,
   } as Record<TypographyType, Interpolation<object>>,
 };

@@ -3,8 +3,8 @@
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import styled from 'styled-components';
-import { HeadingStrict } from '@/components/HeadingStrict';
-import { PageTitle } from '@/components/pageTitle';
+import { HeadingStrict } from '@/packages/bb/components/HeadingStrict';
+import { SearchHeader } from '@/components/searchPageContent/searchHeader/searchHeader';
 
 const Container = styled.div`
   padding: 2rem;
@@ -33,25 +33,15 @@ const ProductLink = styled(Link)`
   }
 `;
 
-const Title = styled(PageTitle)`
-  color: white;
-  font-size: 60px;
-`;
-
-const SubTitle = styled(PageTitle)`
-  color: black;
-  font-size: 24px;
-`;
-
 export default function CategoryPage() {
   const params = useParams();
   const slug = params.slug;
 
   return (
     <Container>
-      <Title level={1}>Category View</Title>
+      <SearchHeader />
       <Content>
-        <SubTitle level={3}>Browsing: {slug}</SubTitle>
+        <HeadingStrict level={3}>Browsing: {slug}</HeadingStrict>
         <p>
           This is a dynamic category page. You are currently viewing items in the{' '}
           <strong>{slug}</strong> category.
