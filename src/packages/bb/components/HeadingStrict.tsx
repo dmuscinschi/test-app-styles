@@ -1,31 +1,28 @@
 'use client';
 
-import React, { ReactNode, ReactElement, ElementType } from 'react';
+import type { ElementType } from 'react';
+import styled from 'styled-components';
 import { StyledTypography } from './StyledTypography';
-import { TypographyType } from '../stylings/typography';
+import type { TypographyType } from '../stylings/typography';
 
 export interface HeadingStrictProps {
-  children: ReactNode;
   level: number;
   seoLevel?: number;
   className?: string;
   testId?: string;
 }
 
-export function HeadingStrict({
-  className = '',
-  children,
-  level,
-  seoLevel,
-  testId,
-}: HeadingStrictProps): ReactElement {
-  const headingLevel = `h${level}`;
-  const tag = (seoLevel ? `h${seoLevel}` : headingLevel) as ElementType;
-  const style = headingLevel.toUpperCase() as TypographyType;
-
-  return (
-    <StyledTypography tag={tag} tagStyle={style} className={className} testId={testId}>
-      {children}
-    </StyledTypography>
-  );
-}
+/**
+ * A stricter Heading component that ensures semantic levels match visual styles by default.
+ * Refactored to a Styled Component to ensure proper inheritance and style precedence.
+ */
+export const HeadingStrict = styled(StyledTypography).attrs<HeadingStrictProps>(
+  (props) => {
+    const headingLevel = `h${props.level}`;
+    return {
+      tag: (props.seoLevel ? `h${props.seoLevel}` : headingLevel) as ElementType,
+      tagStyle: headingLevel.toUpperCase() as TypographyType,
+      testId: props.testId,
+    };
+  }
+)``;
